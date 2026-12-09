@@ -264,6 +264,9 @@ function initApp() {
         document.getElementById("progress-bg")?.addEventListener("click", seekAudio);
         resizeCanvas();
         window.addEventListener("resize", resizeCanvas);
+        if (typeof ResizeObserver !== "undefined" && canvas && canvas.parentElement) {
+            new ResizeObserver(resizeCanvas).observe(canvas.parentElement);
+        }
         drawWaveform();
     }
 

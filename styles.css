@@ -62,6 +62,7 @@
 html {
     scroll-behavior: smooth;
     font-size: 16px;
+    overflow-x: hidden;
 }
 
 body {
@@ -70,6 +71,7 @@ body {
     font-family: var(--font-body);
     line-height: 1.6;
     overflow-x: hidden;
+    width: 100%;
     transition: background-color 0.5s ease, color 0.3s ease;
 }
 
@@ -265,12 +267,14 @@ a {
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 12px;
 }
 
 .logo {
     display: flex;
     flex-direction: column;
-    flex-shrink: 0;
+    flex-shrink: 1;
+    min-width: 0;
 }
 
 .logo .gold-text {
@@ -419,8 +423,8 @@ a {
 .mobile-drawer {
     position: fixed;
     top: 0;
-    right: -280px;
-    width: 280px;
+    right: 0;
+    width: min(280px, 85vw);
     height: 100vh;
     background: var(--bg-surface);
     border-left: 1px solid var(--border-color);
@@ -430,10 +434,13 @@ a {
     transition: var(--transition-smooth);
     display: flex;
     flex-direction: column;
+    transform: translateX(100%);
+    visibility: hidden;
 }
 
 .mobile-drawer.open {
-    right: 0;
+    transform: translateX(0);
+    visibility: visible;
 }
 
 .drawer-header {
@@ -829,9 +836,12 @@ a {
     box-shadow: var(--card-shadow);
     padding: 40px;
     display: grid;
-    grid-template-columns: 350px 1fr;
+    grid-template-columns: 350px minmax(0, 1fr);
     gap: 50px;
     align-items: center;
+    width: 100%;
+    max-width: 100%;
+    overflow: hidden;
 }
 
 .player-left {
@@ -840,6 +850,12 @@ a {
     align-items: center;
     border-right: 1px solid var(--border-color);
     padding-right: 50px;
+    min-width: 0;
+}
+
+.player-right {
+    min-width: 0;
+    width: 100%;
 }
 
 .disk-wrapper {
@@ -921,10 +937,17 @@ a {
     to { transform: rotate(360deg); }
 }
 
+.now-playing-info {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+}
+
 .now-playing-info h3 {
     font-family: var(--font-heading);
     font-size: 1.4rem;
     margin-bottom: 5px;
+    overflow-wrap: break-word;
 }
 
 .now-playing-info p {
@@ -938,12 +961,14 @@ a {
 /* Waveform */
 .waveform-container {
     width: 100%;
+    max-width: 100%;
     height: 80px;
     background: rgba(0, 0, 0, 0.2);
     border-radius: var(--border-radius-sm);
     margin-bottom: 25px;
     position: relative;
     border: 1px solid var(--border-color);
+    overflow: hidden;
 }
 
 #waveform-canvas {
@@ -960,10 +985,13 @@ a {
     margin-bottom: 30px;
     font-size: 0.85rem;
     font-weight: 600;
+    width: 100%;
+    min-width: 0;
 }
 
 .progress-bg {
     flex-grow: 1;
+    min-width: 0;
     height: 6px;
     background: rgba(255, 255, 255, 0.08);
     border-radius: 3px;
@@ -1097,20 +1125,27 @@ a {
     display: flex;
     align-items: center;
     gap: 15px;
+    min-width: 0;
+    flex: 1;
 }
 
 .playlist-item .track-index {
     font-size: 0.8rem;
     opacity: 0.5;
+    flex-shrink: 0;
 }
 
 .playlist-item .track-title {
     font-weight: 500;
+    overflow-wrap: break-word;
+    word-break: break-word;
 }
 
 .playlist-item .track-duration {
     font-size: 0.85rem;
     opacity: 0.6;
+    flex-shrink: 0;
+    margin-left: 10px;
 }
 
 /* ==========================================
@@ -1118,7 +1153,7 @@ a {
    ========================================== */
 .seva-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
     gap: 40px;
 }
 
@@ -1882,14 +1917,15 @@ body.lightbox-open {
 
 @media (max-width: 1024px) {
     .audio-player-container {
-        grid-template-columns: 1fr;
-        gap: 40px;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 32px;
+        padding: 30px;
     }
     .player-left {
         border-right: none;
         border-bottom: 1px solid var(--border-color);
         padding-right: 0;
-        padding-bottom: 40px;
+        padding-bottom: 30px;
     }
     .gallery-grid {
         grid-template-columns: 1fr 1fr;
@@ -1899,6 +1935,10 @@ body.lightbox-open {
 @media (max-width: 768px) {
     html {
         font-size: 15px;
+    }
+
+    .inner-page .page-main {
+        padding-top: calc(var(--header-height) + 20px);
     }
     
     .desktop-nav {
@@ -1910,7 +1950,15 @@ body.lightbox-open {
     }
     
     .section-padding {
-        padding: 70px 0;
+        padding: 60px 0;
+    }
+
+    .section-header {
+        margin-bottom: 36px;
+    }
+
+    .section-header h2 {
+        font-size: 2rem;
     }
     
     .hero-title {
@@ -1918,7 +1966,7 @@ body.lightbox-open {
     }
     
     .tab-grid, .contact-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
         gap: 40px;
     }
     
@@ -1927,7 +1975,7 @@ body.lightbox-open {
     }
     
     .legacy-tabs-container {
-        padding: 30px;
+        padding: 25px 20px;
     }
     
     .legacy-tabs {
@@ -1939,14 +1987,105 @@ body.lightbox-open {
         padding: 8px 16px;
         font-size: 0.95rem;
     }
+
+    .audio-player-container {
+        padding: 24px 18px;
+        gap: 24px;
+        border-radius: var(--border-radius-md);
+    }
+
+    .player-left {
+        padding-bottom: 24px;
+    }
+
+    .disk-wrapper {
+        margin-bottom: 18px;
+    }
+
+    .music-disk {
+        width: 168px;
+        height: 168px;
+        border-width: 6px;
+    }
+
+    .music-disk::after {
+        top: 30px;
+        left: 30px;
+        right: 30px;
+        bottom: 30px;
+    }
+
+    .disk-center {
+        width: 54px;
+        height: 54px;
+    }
+
+    .now-playing-info h3 {
+        font-size: 1.25rem;
+        line-height: 1.35;
+    }
+
+    .now-playing-info p {
+        font-size: 0.78rem;
+        letter-spacing: 1.5px;
+    }
+
+    .waveform-container {
+        height: 64px;
+        margin-bottom: 18px;
+    }
+
+    .progress-bar-container {
+        gap: 10px;
+        margin-bottom: 22px;
+        font-size: 0.8rem;
+    }
+
+    .player-controls {
+        gap: 12px;
+        margin-bottom: 24px;
+        flex-wrap: wrap;
+    }
+
+    .btn-control {
+        width: 40px;
+        height: 40px;
+        font-size: 1.2rem;
+    }
+
+    .btn-play {
+        width: 52px;
+        height: 52px;
+        font-size: 1.35rem;
+    }
+
+    .volume-slider-container {
+        width: 85px;
+    }
+
+    .playlist {
+        max-height: 220px;
+    }
+
+    .playlist-item {
+        padding: 10px 12px;
+    }
+
+    .playlist-item .track-details {
+        gap: 10px;
+    }
+
+    .playlist-item .track-title {
+        font-size: 0.92rem;
+    }
     
     .form-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
         gap: 0;
     }
     
     .footer-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
         gap: 40px;
     }
     
@@ -1967,6 +2106,11 @@ body.lightbox-open {
 }
 
 @media (max-width: 480px) {
+    .container {
+        width: 100%;
+        padding: 0 16px;
+    }
+
     .logo .gold-text {
         font-size: 1.05rem;
     }
@@ -1977,11 +2121,12 @@ body.lightbox-open {
 
     .header-actions {
         gap: 6px;
+        flex-shrink: 0;
     }
 
     .btn-icon {
-        width: 38px;
-        height: 38px;
+        width: 36px;
+        height: 36px;
         font-size: 0.9rem;
     }
 
@@ -1990,8 +2135,8 @@ body.lightbox-open {
     }
 
     .lang-btn {
-        width: 38px;
-        height: 38px;
+        width: 36px;
+        height: 36px;
         border-radius: 50%;
         padding: 0;
         display: flex;
@@ -2011,6 +2156,83 @@ body.lightbox-open {
 
     .btn-wide {
         max-width: 100%;
+    }
+
+    .audio-player-container {
+        padding: 20px 14px;
+        gap: 20px;
+    }
+
+    .player-left {
+        padding-bottom: 20px;
+    }
+
+    .music-disk {
+        width: 144px;
+        height: 144px;
+    }
+
+    .music-disk::after {
+        top: 26px;
+        left: 26px;
+        right: 26px;
+        bottom: 26px;
+    }
+
+    .disk-center {
+        width: 46px;
+        height: 46px;
+    }
+
+    .now-playing-info h3 {
+        font-size: 1.15rem;
+    }
+
+    .waveform-container {
+        height: 56px;
+        margin-bottom: 16px;
+    }
+
+    .player-controls {
+        gap: 8px;
+        margin-bottom: 22px;
+    }
+
+    .btn-control {
+        width: 36px;
+        height: 36px;
+        font-size: 1.1rem;
+    }
+
+    .btn-play {
+        width: 48px;
+        height: 48px;
+        font-size: 1.25rem;
+    }
+
+    .volume-slider-container {
+        width: 68px;
+    }
+
+    .playlist-item {
+        padding: 10px;
+    }
+
+    .playlist-item .track-title {
+        font-size: 0.88rem;
+        line-height: 1.35;
+    }
+
+    .support-form-card,
+    .bank-details-card,
+    .qr-code-card {
+        padding: 24px 16px;
+    }
+
+    .success-card {
+        padding: 24px 18px;
+        max-height: 92vh;
+        overflow-y: auto;
     }
     
     .gallery-grid {
@@ -2034,7 +2256,7 @@ body.lightbox-open {
 
 @media (max-width: 360px) {
     .logo .gold-text {
-        font-size: 0.92rem;
+        font-size: 0.95rem;
     }
     .header-actions {
         gap: 4px;
@@ -2167,6 +2389,7 @@ body.lightbox-open {
     font-size: 1.1rem;
     font-weight: 600;
     color: var(--text-main);
+    overflow-wrap: anywhere;
 }
 
 .copy-btn {
@@ -2569,12 +2792,22 @@ body.lightbox-open {
 /* Responsive Support Page */
 @media (max-width: 992px) {
     .support-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .support-form-card,
+    .support-sidebar {
+        min-width: 0;
     }
 }
 
 @media (max-width: 576px) {
     .amount-cards {
         grid-template-columns: repeat(3, 1fr);
+    }
+    .admin-modal-grid {
+        grid-template-columns: 1fr;
+    }
+    .admin-detail-item:last-child {
+        grid-column: auto;
     }
 }
