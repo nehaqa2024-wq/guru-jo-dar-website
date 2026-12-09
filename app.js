@@ -96,7 +96,7 @@ const playlist = [
         src: bhajanSrc("mere-satguru-ji-tussi-mehar-karo.mp3")
     },
     {
-        title: "Hath Guraan Da Guruji - Bade Mandir",
+        title: "Hath Guraan Da Guruji - Siddharth Mohan",
         artist: "Siddharth Mohan",
         duration: "4:28",
         src: bhajanSrc("hath-guraan-da-guruji--siddharth-mohan.mp3")
